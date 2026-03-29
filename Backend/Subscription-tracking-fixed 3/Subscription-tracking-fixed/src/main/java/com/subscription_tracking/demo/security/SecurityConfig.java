@@ -33,6 +33,7 @@ public class SecurityConfig {
         // is not guaranteed to apply in the new security model and causes
         // POST/PUT/DELETE to return 403 even for authenticated users.
         http.csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         // Defense-in-depth: restrict /admin/** at URL level
